@@ -83,7 +83,25 @@ public class TextureShader extends Shader {
         }
         // The Fragment may not have texture coordinates
         try {
-            // TODO
+            double u = fragment.getAttribute(7);
+            double v = fragment.getAttribute(8);
+
+            
+            
+            
+            Color c = texture.sample(u, v) ;
+
+            if (!combineWithBaseColor) {
+                screen.setPixel(fragment.getX(), fragment.getY(), c);
+            } else {
+                Color fc =  fragment.getColor();
+                int r = (c.getRed() + fc.getRed()) / 2;
+                int g = (c.getGreen() + fc.getGreen()) / 2;
+                int b = (c.getBlue() + fc.getBlue()) / 2;
+                Color cm = new Color(r,g,b);
+
+                screen.setPixel(fragment.getX(), fragment.getY(), cm);
+            }
 
 
 

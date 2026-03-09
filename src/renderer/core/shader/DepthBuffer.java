@@ -28,7 +28,7 @@ public class DepthBuffer {
      * @param height the height of the buffer
      */
     public DepthBuffer(int width, int height) {
-        buffer = new Matrix(height, width);
+        this.buffer = new Matrix(height, width);
         this.width = width;
         this.height = height;
         clear();
@@ -40,7 +40,7 @@ public class DepthBuffer {
     public void clear() {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                buffer.set(i, j, Double.POSITIVE_INFINITY);
+                this.buffer.set(i, j, Double.POSITIVE_INFINITY);
             }
         }
 
@@ -69,7 +69,7 @@ public class DepthBuffer {
             // TODO
             int x = f.getX();
             int y = f.getY();
-            if (buffer.get(x, y) >= f.getDepth()) {
+            if (this.buffer.get(y, x) > f.getDepth()) {
                 return true;
             } else {
                 return false;
@@ -88,7 +88,7 @@ public class DepthBuffer {
     public void writeFragment(Fragment f) {
         if (isWithinBounds(f)) {
             // TODO
-            buffer.set(f.getX(), f.getY(), f.getDepth());
+            buffer.set(f.getY(), f.getX(), f.getDepth());
         }
     }
 
@@ -105,7 +105,7 @@ public class DepthBuffer {
         }
         width = nWidth;
         height = nHeight;
-        buffer = new Matrix(height, width);
+        this.buffer = new Matrix(height, width);
         clear();
     }
 

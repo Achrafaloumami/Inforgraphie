@@ -7,6 +7,8 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import renderer.algebra.MathUtils;
+
 /**
  * 2D Texture class.
  */
@@ -47,10 +49,17 @@ public class Texture {
      */
     public Color sample(double u, double v) {
         // TODO
+       
+        u = u - Math.floor(u);
+        v = v - Math.floor(v);
+    
+
+        int x = (int)((width - 1)* u);
+        int y = (int)((height - 1 ) * v);
+
+        int color = image.getRGB(x,y);
 
 
-
-
-        return new Color (0,0,0);
+        return new Color(color);
     }
 }

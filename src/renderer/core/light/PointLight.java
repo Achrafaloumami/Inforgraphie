@@ -51,15 +51,20 @@ public class PointLight extends Light {
         // half-vector between e and l
         Vector h = e.add(l);
         h = h.normalize();
+        /**I = Iambient + Idiffuse + Ispecular,
+        where
+        (a) Iambient = Ia · Ka;
+        (b) Idiffuse = Id · Kd · cos(n, l), where n is the surface normal and l the light direction;
+        (c) Ispecular = Id · Ks · coss(h, n), where h is the bisector of l and v, the view direction. */
 
         // diffuse contribution
         // TODO
-        // double I_diffuse = ...;
+        double I_diffuse = this.intensity * kd * normal.dot(l); 
 
         // specular contribution
         // TODO
-        // double I_specular = ...;
-        // I += I_diffuse + I_specular;
+        double I_specular = this.intensity * ks * Math.pow( normal.dot(h),s);
+        I += I_diffuse + I_specular;
 
         return I;
     }
