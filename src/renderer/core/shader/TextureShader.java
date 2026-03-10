@@ -83,8 +83,9 @@ public class TextureShader extends Shader {
         }
         // The Fragment may not have texture coordinates
         try {
-            double u = fragment.getAttribute(7);
-            double v = fragment.getAttribute(8);
+            double[] f_texture = fragment.getAttribute(START_TEXTURE_ATTRIBUTE, NUMBER_TEXTURE_ATTRIBUTE);
+            double u = f_texture[0];
+            double v = f_texture[1];
 
             
             
@@ -102,24 +103,6 @@ public class TextureShader extends Shader {
 
                 screen.setPixel(fragment.getX(), fragment.getY(), cm);
             }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

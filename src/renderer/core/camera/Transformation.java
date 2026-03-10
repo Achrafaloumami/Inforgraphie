@@ -174,7 +174,6 @@ public class Transformation {
         Vector pProj = projection.multiply(pCam);
         
         // Division perspective (on normalise par la composante w du résultat de projection)
-        double w = pProj.get(2);
         Vector pNormalized = new Vector(3);
         pNormalized.set(0, pProj.get(0) / depth);
         pNormalized.set(1, pProj.get(1) / depth);

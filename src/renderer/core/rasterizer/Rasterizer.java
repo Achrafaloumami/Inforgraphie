@@ -282,15 +282,16 @@ public class Rasterizer {
             for (int y = ymin; y <= ymax; y++) {
 
                 Vector v = new Vector(1.0, x, y);
-                Vector barCord = new Vector(3);
-                barCord = cMat.multiply(v);
+                //Vector barCord = new Vector(3);
+                Vector barCord = cMat.multiply(v);
 
                 double alpha = barCord.get(0);
                 double beta  = barCord.get(1);
                 double gamma = barCord.get(2);
 
+                final double eps = (new Vector(ymax - ymin, xmax - xmin)).norm() / 1e6;
 
-                if (alpha >= 0.0 && beta >= 0.0 && gamma >= 0.0) {
+                if (alpha >= -eps && beta >= -eps && gamma >= -eps) {
                     Fragment fragment = new Fragment(x, y);
 
                     for (int i = 0; i < fragment.getNumAttributes(); i++) {
